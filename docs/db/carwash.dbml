@@ -1,0 +1,178 @@
+// Scorpio Carwash — Database Schema
+// Design source of truth. Copy to carwash-api/docs/db/ when scaffolding.
+// Generate migrations via /new-model skill.
+
+Project carwash {
+  database_type: 'PostgreSQL'
+  Note: 'Scorpio Carwash admin panel — financial tracking'
+}
+
+// =============================================================================
+// Identities
+// =============================================================================
+
+Table identities_admins {
+  Note: 'Admin users who manage the carwash remotely'
+
+  id              bigint   [pk, increment]
+  uuid            string   [unique, not null, note: 'External reference identifier']
+  email           string   [unique, not null, note: 'Login email']
+  password_digest string   [not null, note: 'bcrypt hashed password']
+  status          string   [not null, default: 'active', note: 'rails_enum(:active, :archived)']
+
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+
+  Indexes {
+    (email) [unique]
+    (uuid)  [unique]
+  }
+}
+
+// =============================================================================
+// Finance
+// =============================================================================
+
+Table finance_daily_sales {
+  Note: 'Individual car wash sale from the physical logbook'
+
+  id                  bigint  [pk, increment]
+  uuid                string  [unique, not null]
+  admin_created_by_id bigint  [ref: > identities_admins.id, note: 'Admin who entered this record']
+
+  sale_date      date    [not null, note: 'Civil date in Asia/Manila']
+  plate_number   string  [not null, note: 'Vehicle plate number']
+  car_type       string  [not null, note: 'e.g. Hi-Ace, Terra, MG']
+  total_amount   decimal [not null, note: 'Gross payment in PHP, precision 12 scale 2']
+  business_share decimal [not null, note: '60% of total_amount, calculated by API']
+  staff_share    decimal [not null, note: '40% of total_amount, calculated by API']
+  staff_name     string  [not null, note: 'Staff member who serviced the car']
+  notes          text    [note: 'Optional notes']
+  status         string  [not null, default: 'active', note: 'rails_enum(:active, :archived)']
+
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+
+  Indexes {
+    (uuid)      [unique]
+    (sale_date)
+    (staff_name)
+    (plate_number)
+    (status)
+  }
+}
+
+Table finance_daily_closings {
+  Note: 'End-of-day closing record — lunch deduction applied once per day'
+
+  id               bigint  [pk, increment]
+  uuid             string  [unique, not null]
+  admin_created_by_id bigint [ref: > identities_admins.id]
+
+  closing_date     date    [unique, not null, note: 'One closing per calendar day']
+  lunch_deduction  decimal [not null, default: 0, note: 'Staff lunch cost for the day in PHP']
+  notes            text    [note: 'Optional notes']
+
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+
+  Indexes {
+    (uuid)         [unique]
+    (closing_date) [unique]
+  }
+}
+
+Table finance_expenses {
+  Note: 'Business expenses covered by the carwash'
+
+  id                  bigint  [pk, increment]
+  uuid                string  [unique, not null]
+  admin_created_by_id bigint  [ref: > identities_admins.id]
+
+  expense_date date    [not null, note: 'Civil date in Asia/Manila']
+  category     string  [not null, note: 'e.g. Supplies, Utilities, Lunch, Owner personal']
+  amount       decimal [not null, note: 'Amount in PHP']
+  description  text    [note: 'Optional detail']
+  status       string  [not null, default: 'active', note: 'rails_enum(:active, :archived)']
+
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+
+  Indexes {
+    (uuid)         [unique]
+    (expense_date)
+    (category)
+    (status)
+  }
+}
+
+Table finance_bank_deposits {
+  Note: 'Money deposited to the business bank account'
+
+  id                  bigint  [pk, increment]
+  uuid                string  [unique, not null]
+  admin_created_by_id bigint  [ref: > identities_admins.id]
+
+  deposit_date date    [not null]
+  amount       decimal [not null, note: 'Amount in PHP']
+  reference    string  [note: 'Bank reference or slip number']
+  notes        text
+  status       string  [not null, default: 'active', note: 'rails_enum(:active, :archived)']
+
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+
+  Indexes {
+    (uuid)         [unique]
+    (deposit_date)
+    (status)
+  }
+}
+
+Table finance_other_incomes {
+  Note: 'Non-car-wash revenue e.g. space rental'
+
+  id                  bigint  [pk, increment]
+  uuid                string  [unique, not null]
+  admin_created_by_id bigint  [ref: > identities_admins.id]
+
+  income_date date    [not null]
+  source      string  [not null, note: 'e.g. tenant name']
+  amount      decimal [not null, note: 'Amount in PHP']
+  description text
+  status      string  [not null, default: 'active', note: 'rails_enum(:active, :archived)']
+
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+
+  Indexes {
+    (uuid)        [unique]
+    (income_date)
+    (status)
+  }
+}
+
+Table finance_loans {
+  Note: 'Money lent from the business; tracked until repaid'
+
+  id                  bigint  [pk, increment]
+  uuid                string  [unique, not null]
+  admin_created_by_id bigint  [ref: > identities_admins.id]
+
+  borrower_name string  [not null]
+  amount        decimal [not null, note: 'Loan amount in PHP']
+  lent_on       date    [not null, note: 'Date loan was given']
+  repaid_on     date    [note: 'Date fully repaid; null while active']
+  notes         text
+  status        string  [not null, default: 'active', note: 'rails_enum(:active, :repaid, :archived)']
+
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+
+  Indexes {
+    (uuid)          [unique]
+    (borrower_name)
+    (status)
+    (lent_on)
+  }
+}

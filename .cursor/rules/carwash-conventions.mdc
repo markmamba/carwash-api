@@ -1,0 +1,36 @@
+---
+description: Scorpio Carwash API coding conventions and architecture patterns
+globs:
+  - "**/*.rb"
+alwaysApply: true
+---
+
+# Scorpio Carwash API — Cursor Rules
+
+Read and follow all instructions in `.ai/instructions.md`. That file is the single source of truth for architecture, conventions, and coding patterns.
+
+## Quick Reference
+
+- Rails 8 API-only, PostgreSQL, Redis, Sorbet, Panko Serializer
+- Domain code lives in `app/domains/`, NOT `app/models/`
+- Pattern: Controller -> Request -> Manager -> Validator -> Model -> Serializer
+- Single actor: `admins/` (maps to Jod Team portal pattern)
+- All Managers use `def self.execute(request:, ...)` with Sorbet sigs
+- All Validators use `include ActiveModel::Validations` (never model-level)
+- Routes are explicit (never `resources`), in `config/routes/admins_routes.rb`
+- Enums are string-backed hashes with prefix
+- Boolean columns/variables use `is_` prefix
+- No Ruby 3.1+ hash/keyword shorthand
+
+## Anti-Patterns (NEVER Do These)
+
+1. NEVER put domain models in `app/models/`
+2. NEVER put validations in models
+3. NEVER use `resources` in routes
+4. NEVER use integer-backed enums
+5. NEVER make database queries in serializers
+6. NEVER access `CurrentRequest` from Managers
+7. NEVER use Ruby 3.1+ hash/keyword shorthand (`{ a: }` or `execute(request:)`)
+8. NEVER use positional arguments for class methods
+9. NEVER omit class_name: and foreign_key: on associations
+10. NEVER use `t.datetime` or `t.timestamps` — use `t.timestamptz`
