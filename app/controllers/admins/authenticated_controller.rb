@@ -19,10 +19,10 @@ module Admins
 
     private
 
-      # Validates the admin's access token from team cookies.
+      # Validates the admin's access token from admin cookies.
       # Sets CurrentRequest.identities_admin for downstream use.
       sig { void }
-      def authenticate_admin
+      def authenticate
         authorize_by_access_cookie!()
 
         identities_admin_id = payload['admin_id']
@@ -30,7 +30,7 @@ module Admins
 
         current_identities_admin = ::Identities::Admin.find_by(id: identities_admin_id)
 
-        if current_identities_admin.nil? || current_identities_admin.is_deleted == true
+        if current_identities_admin.nil? || current_identities_admin.status_archived?
           remove_session_cookies(
             access_cookie_name: ADMIN_ACCESS_COOKIE,
             csrf_cookie_name:   ADMIN_CSRF_COOKIE
@@ -41,10 +41,10 @@ module Admins
         CurrentRequest.identities_admin = current_identities_admin
       end
 
-      # Override jwt_sessions' cookie reader to use team-specific cookie names.
+      # Override jwt_sessions' cookie reader to use admin-specific cookie names.
       # This is the single method the gem uses to read tokens from cookies.
       # By remapping here, authorize_by_access_cookie!, payload, and CSRF
-      # checks all work correctly with team cookie names.
+      # checks all work correctly with admin cookie names.
       def token_from_cookies(token_type, required: true)
         cookie_name = case token_type.to_s
                         when 'access'  then ADMIN_ACCESS_COOKIE
@@ -61,10 +61,14 @@ module Admins
       def not_authorized(error)
         render(
           json:   {
-            status_name: :unauthorized,
+            status_name: 'unauthorized',
             status:      401,
             code:        'admin_identity_required',
-            messages:    { session: 'You must be logged in as an admin to access this page.' }
+            title:       'You must be logged in to continue',
+            messages:    {
+              session: [ 'You must be logged in as an admin to access this page.' ]
+            },
+            server:      'api'
           },
           status: :unauthorized
         )

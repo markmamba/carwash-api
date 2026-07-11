@@ -1,0 +1,26 @@
+# Redis connection settings for JWT sessions (and future cache/job stores).
+# Override via ENV in local development; see carwash-docs/local-development.md.
+
+shared: &default
+  host:               <%= ENV.fetch('REDIS_HOST', 'localhost') %>
+  password:           <%= ENV.fetch('REDIS_PASSWORD', '') %>
+  port:               <%= ENV.fetch('REDIS_PORT', 6379) %>
+  ssl:                <%= ENV.fetch('REDIS_SSL', 'false') == 'true' %>
+  db:                 0
+  reconnect_attempts: 3
+  pool_size:          3
+  connect_timeout:    2
+  read_timeout:       1
+  write_timeout:      1
+  rails_cache_db:     0
+  jwt_sessions_db:    1
+
+development:
+  <<: *default
+
+test:
+  <<: *default
+
+production:
+  <<: *default
+  pool_size: 10
