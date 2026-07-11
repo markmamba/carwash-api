@@ -2,8 +2,8 @@
 # Override via ENV in local development; see carwash-docs/local-development.md.
 
 shared: &default
-  host:               <%= ENV.fetch('REDIS_HOST', 'localhost') %>
-  password:           <%= ENV.fetch('REDIS_PASSWORD', '') %>
+  host:     <%= Rails.application.credentials.dig(:redis, :host) || "localhost" %>
+  password: <%= Rails.application.credentials.dig(:redis, :password) || "" %>
   port:               <%= ENV.fetch('REDIS_PORT', 6379) %>
   ssl:                <%= ENV.fetch('REDIS_SSL', 'false') == 'true' %>
   db:                 0
