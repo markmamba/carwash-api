@@ -10,8 +10,18 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 0) do
+ActiveRecord::Schema[8.0].define(version: 2026_07_11_100000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
+  create_table "identities_admins", comment: "Admin users who manage the carwash remotely", force: :cascade do |t|
+    t.string "uuid", null: false, comment: "External reference identifier"
+    t.string "email", null: false, comment: "Login email"
+    t.string "password_digest", null: false, comment: "bcrypt hashed password"
+    t.string "status", default: "active", null: false, comment: "rails_enum(:active, :archived)"
+    t.timestamptz "created_at", null: false
+    t.timestamptz "updated_at", null: false
+    t.index ["email"], name: "index_identities_admins_on_email", unique: true
+    t.index ["uuid"], name: "index_identities_admins_on_uuid", unique: true
+  end
 end
