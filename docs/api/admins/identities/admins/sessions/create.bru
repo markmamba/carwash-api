@@ -1,0 +1,55 @@
+meta {
+  name: Admin Login
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{base_url}}/admins/identities/admins/sessions
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "email": "{{admin_email}}",
+    "password": "{{admin_password}}"
+  }
+}
+
+script:post-response {
+  const setCookie = res.getHeader('set-cookie');
+
+  if (setCookie) {
+    const cookies = Array.isArray(setCookie) ? setCookie.join('; ') : setCookie;
+    const match = cookies.match(/ADMIN_CSRF_TOKEN=([^;]+)/);
+
+    if (match) {
+      bru.setEnvVar('admin_csrf_token', match[1]);
+    }
+  }
+}
+
+docs {
+  POST /admins/identities/admins/sessions
+
+  Public — no auth required.
+
+  Sets cookies:
+  - admin_jwt_access (httpOnly)
+  - ADMIN_CSRF_TOKEN (readable; copied to admin_csrf_token env var by post-response script)
+
+  Response 200:
+  {
+    "id": 1,
+    "uuid": "...",
+    "email": "admin@example.com",
+    "status": "active",
+    "created_at": "...",
+    "updated_at": "..."
+  }
+}

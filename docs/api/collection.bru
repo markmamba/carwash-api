@@ -1,0 +1,18 @@
+meta {
+  name: Carwash API
+}
+
+docs {
+  Bruno collection for the Scorpio Carwash admin API.
+
+  Open this folder in Bruno: File → Open Collection → select docs/api/
+
+  Auth flow:
+  1. Run Admin Login — sets admin_jwt_access (httpOnly) and ADMIN_CSRF_TOKEN cookies.
+  2. The login post-response script saves ADMIN_CSRF_TOKEN to the admin_csrf_token env var.
+  3. Authenticated mutating requests (DELETE, POST, PATCH) require:
+     Authorization: Bearer {{admin_csrf_token}}
+  4. Cookie-authenticated GET requests use cookies from the login response automatically.
+
+  Set admin_email and admin_password in the local environment (match CARWASH_API_SEED_ADMIN_* from .env).
+}

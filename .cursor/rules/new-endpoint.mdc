@@ -1,5 +1,5 @@
 ---
-description: Generate a full endpoint (controller, request, manager, validator, serializer, route)
+description: Generate a full endpoint (controller, request, manager, validator, serializer, route, Bruno doc)
 globs: []
 alwaysApply: false
 ---

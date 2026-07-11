@@ -1,0 +1,22 @@
+meta {
+  name: Admin Health
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base_url}}/admins/health
+  body: none
+  auth: none
+}
+
+docs {
+  GET /admins/health
+
+  Requires admin session cookies (run Admin Login first).
+
+  Response 200:
+  {
+    "admin_id": 1
+  }
+}

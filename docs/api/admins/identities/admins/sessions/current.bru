@@ -1,0 +1,45 @@
+meta {
+  name: Admin Current Session
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{base_url}}/admins/identities/admins/sessions/current
+  body: none
+  auth: none
+}
+
+script:post-response {
+  const setCookie = res.getHeader('set-cookie');
+
+  if (setCookie) {
+    const cookies = Array.isArray(setCookie) ? setCookie.join('; ') : setCookie;
+    const match = cookies.match(/ADMIN_CSRF_TOKEN=([^;]+)/);
+
+    if (match) {
+      bru.setEnvVar('admin_csrf_token', match[1]);
+    }
+  }
+}
+
+docs {
+  GET /admins/identities/admins/sessions/current
+
+  Refresh / current admin session.
+
+  Requires admin_jwt_access cookie (from Admin Login). Works even when the access token is expired
+  (refresh-by-access flow).
+
+  Refreshes session cookies and returns the current admin.
+
+  Response 200:
+  {
+    "id": 1,
+    "uuid": "...",
+    "email": "admin@example.com",
+    "status": "active",
+    "created_at": "...",
+    "updated_at": "..."
+  }
+}

@@ -1,6 +1,6 @@
 ---
 name: new-endpoint
-description: Generate a complete Rails API endpoint (controller, request, manager, validator, serializer, route) from HTTP verb, path, and model. Use when scaffolding a new API action.
+description: Generate a complete Rails API endpoint (controller, request, manager, validator, serializer, route) and Bruno request doc under docs/api/. Use when scaffolding a new API action.
 argument-hint: "[http-verb] [path] [model]"
 ---
 
@@ -57,13 +57,13 @@ If the verb is `GET`, ask: "Is this a collection (index) or single resource (sho
 
 ## Files Generated Per Action
 
-| Action    | Controller | Request                 | Manager                 | Validator                | Serializer                       |
-| --------- | ---------- | ----------------------- | ----------------------- | ------------------------ | -------------------------------- |
-| `create`  | `#create`  | `{Actor}CreateRequest`  | `{Actor}CreateManager`  | `{Actor}CreateValidator` | BaseSerializer (if not exists)   |
-| `index`   | `#index`   | `{Actor}IndexRequest`   | `{Actor}IndexManager`   | `{Actor}IndexValidator`  | BaseSerializer (if not exists)   |
-| `show`    | `#show`    | `{Actor}ShowRequest`    | `{Actor}ShowManager`    | —                        | DetailSerializer (if not exists) |
-| `update`  | `#update`  | `{Actor}UpdateRequest`  | `{Actor}UpdateManager`  | `{Actor}UpdateValidator` | — (reuses existing)              |
-| `destroy` | `#destroy` | `{Actor}DestroyRequest` | `{Actor}DestroyManager` | —                        | — (returns message)              |
+| Action    | Controller | Request                 | Manager                 | Validator                | Serializer                       | Bruno request                         |
+| --------- | ---------- | ----------------------- | ----------------------- | ------------------------ | -------------------------------- | ------------------------------------- |
+| `create`  | `#create`  | `{Actor}CreateRequest`  | `{Actor}CreateManager`  | `{Actor}CreateValidator` | BaseSerializer (if not exists)   | `docs/api/.../create.bru`             |
+| `index`   | `#index`   | `{Actor}IndexRequest`   | `{Actor}IndexManager`   | `{Actor}IndexValidator`  | BaseSerializer (if not exists)   | `docs/api/.../index.bru`              |
+| `show`    | `#show`    | `{Actor}ShowRequest`    | `{Actor}ShowManager`    | —                        | DetailSerializer (if not exists) | `docs/api/.../show.bru`               |
+| `update`  | `#update`  | `{Actor}UpdateRequest`  | `{Actor}UpdateManager`  | `{Actor}UpdateValidator` | — (reuses existing)              | `docs/api/.../update.bru`             |
+| `destroy` | `#destroy` | `{Actor}DestroyRequest` | `{Actor}DestroyManager` | —                        | — (returns message)              | `docs/api/.../destroy.bru`            |
 
 ### File Paths Generated
 
@@ -76,7 +76,16 @@ app/domains/finance/daily_sales/admins_create_manager.rb
 app/domains/finance/daily_sales/admins_create_validator.rb
 app/domains/finance/admins_daily_sale_base_serializer.rb   (if not exists)
 config/routes/admins_routes.rb                               (create or add entry)
+docs/api/admins/finance/daily_sales/create.bru               (Bruno request doc)
 ```
+
+Bruno folder path mirrors the URL path (without leading slash):
+
+- `POST /admins/finance/daily_sales` → `docs/api/admins/finance/daily_sales/create.bru`
+- `GET /admins/finance/daily_sales/:id` → `docs/api/admins/finance/daily_sales/show.bru`
+- `GET /admins/identities/admins/sessions/current` → `docs/api/admins/identities/admins/sessions/current.bru`
+
+Use the Rails controller **action name** as the `.bru` filename (`create`, `index`, `show`, `update`, `destroy`, or the custom action name).
 
 ### Naming Convention (Always Actor-Prefixed)
 
@@ -153,6 +162,8 @@ Before generating, check what already exists:
 - Does a DetailSerializer exist? (Relevant for `show` action)
 - Does `config/routes/admins_routes.rb` exist?
 - Does `Admins::AuthenticatedController` exist?
+- Does `docs/api/bruno.json` exist? (bootstrap collection if missing — see Bruno section)
+- Does the Bruno request file for this action already exist?
 
 If `Admins::AuthenticatedController` does not exist, inform the user it must be scaffolded first (Phase 1 task).
 
@@ -605,6 +616,251 @@ If the route file does not exist:
 
 ---
 
+## Bruno API Documentation
+
+Every new route must have a matching Bruno request file under `docs/api/`. Folder structure mirrors the URL path.
+
+### Collection bootstrap (once)
+
+If `docs/api/bruno.json` does not exist, create:
+
+```
+docs/api/
+  bruno.json
+  collection.bru
+  environments/
+    local.bru
+```
+
+**`docs/api/bruno.json`:**
+
+```json
+{
+  "version": "1",
+  "name": "Carwash API",
+  "type": "collection",
+  "ignore": ["node_modules", ".git"]
+}
+```
+
+**`docs/api/collection.bru`:** Collection-level docs describing auth flow (cookie JWT + CSRF).
+
+**`docs/api/environments/local.bru`:**
+
+```bru
+vars {
+  base_url: http://localhost:3000
+  admin_email:
+  admin_password:
+  admin_csrf_token:
+}
+```
+
+Add `folder.bru` (`meta { name: ... }`) when creating a new folder segment.
+
+### Per-request file rules
+
+Create one `.bru` file per route action at:
+
+`docs/api/{url_path_segments}/{action}.bru`
+
+**Every request file must include:**
+
+1. `meta { name, type: http, seq }` — human-readable name (e.g. "Create Daily Sale")
+2. HTTP block (`get`, `post`, `patch`, `delete`) with `url: {{base_url}}/full/path`
+3. `body:json { ... }` for POST/PATCH — fields from the Request class permitted params
+4. `docs { ... }` — method, path, auth requirements, response shape from Serializer
+5. Correct auth headers/cookies (see below)
+
+**Query params (index):** Add params to the URL or use Bruno `params:query` block for filter/sort/pagination fields from IndexRequest.
+
+**Path params (show/update/destroy):** Use Bruno path syntax, e.g. `{{base_url}}/admins/finance/daily_sales/:id`.
+
+### Auth patterns (admin cookie JWT)
+
+| Endpoint type | Bruno setup |
+| ------------- | ----------- |
+| Public (e.g. login) | `auth: none` — no cookies required |
+| Cookie-authenticated GET | `auth: none` — Bruno cookie jar sends `admin_jwt_access` after login |
+| Cookie-authenticated mutating (POST/PATCH/DELETE) | `auth: none` + header `Authorization: Bearer {{admin_csrf_token}}` |
+| Login (`sessions#create`) | Add `script:post-response` to copy `ADMIN_CSRF_TOKEN` cookie → `admin_csrf_token` env var |
+
+Admin cookie names (from `Admins::AuthenticatedController`):
+
+- Access: `admin_jwt_access` (httpOnly — automatic via cookie jar)
+- CSRF: `ADMIN_CSRF_TOKEN` (used as Bearer token for mutating requests)
+
+**Login post-response script (reference):**
+
+```javascript
+const setCookie = res.getHeader('set-cookie');
+
+if (setCookie) {
+  const cookies = Array.isArray(setCookie) ? setCookie.join('; ') : setCookie;
+  const match = cookies.match(/ADMIN_CSRF_TOKEN=([^;]+)/);
+
+  if (match) {
+    bru.setEnvVar('admin_csrf_token', match[1]);
+  }
+}
+```
+
+Document in each authenticated request's `docs` block: "Run Admin Login first."
+
+### Bruno template — CREATE (authenticated)
+
+```bru
+meta {
+  name: Create Daily Sale
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{base_url}}/admins/finance/daily_sales
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{admin_csrf_token}}
+}
+
+body:json {
+  {
+    "sale_date": "2026-07-11",
+    "plate_number": "ABC 1234"
+  }
+}
+
+docs {
+  POST /admins/finance/daily_sales
+
+  Requires admin session (run Admin Login first).
+
+  Response 201: Finance::AdminsDailySaleBaseSerializer fields.
+}
+```
+
+### Bruno template — INDEX
+
+```bru
+meta {
+  name: List Daily Sales
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base_url}}/admins/finance/daily_sales
+  body: none
+  auth: none
+}
+
+params:query {
+  page: 1
+  sale_date: 2026-07-11
+}
+
+docs {
+  GET /admins/finance/daily_sales
+
+  Requires admin session (run Admin Login first).
+
+  Response 200: paginated list of Finance::AdminsDailySaleBaseSerializer.
+}
+```
+
+### Bruno template — SHOW
+
+```bru
+meta {
+  name: Show Daily Sale
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base_url}}/admins/finance/daily_sales/:id
+  body: none
+  auth: none
+}
+
+docs {
+  GET /admins/finance/daily_sales/:id
+
+  Requires admin session (run Admin Login first).
+
+  Response 200: Finance::AdminsDailySaleDetailSerializer fields.
+}
+```
+
+### Bruno template — UPDATE
+
+```bru
+meta {
+  name: Update Daily Sale
+  type: http
+  seq: 1
+}
+
+patch {
+  url: {{base_url}}/admins/finance/daily_sales/:id
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{admin_csrf_token}}
+}
+
+body:json {
+  {
+    "plate_number": "XYZ 5678"
+  }
+}
+
+docs {
+  PATCH /admins/finance/daily_sales/:id
+
+  Requires admin session (run Admin Login first).
+
+  Response 200: Finance::AdminsDailySaleBaseSerializer fields.
+}
+```
+
+### Bruno template — DESTROY
+
+```bru
+meta {
+  name: Delete Daily Sale
+  type: http
+  seq: 1
+}
+
+delete {
+  url: {{base_url}}/admins/finance/daily_sales/:id
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{admin_csrf_token}}
+}
+
+docs {
+  DELETE /admins/finance/daily_sales/:id
+
+  Requires admin session (run Admin Login first).
+
+  Response 200: { "message": "Daily sale deleted successfully" }
+}
+```
+
+---
+
 ## Controller Base Class
 
 All admin controllers inherit from `Admins::AuthenticatedController`:
@@ -643,5 +899,6 @@ After generating all files, present to the user:
    - Request columns included (and why)
    - Request columns excluded (and why)
    - Serializer columns included
+   - Bruno file path and auth prerequisites
    - Any assumptions made
 4. **Ask for confirmation** before writing any files

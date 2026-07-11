@@ -10,7 +10,7 @@
     new-model/
       SKILL.md             <-- Generate migration + model from DBML
     new-endpoint/
-      SKILL.md             <-- Generate full endpoint (controller, request, manager, validator, serializer, route)
+      SKILL.md             <-- Generate full endpoint (controller, request, manager, validator, serializer, route, Bruno doc)
     seed-admin/
       SKILL.md             <-- Seed bootstrap Identities::Admin from env vars
   scripts/
@@ -46,7 +46,7 @@ Tool-specific files (`.claude/skills/`, `.cursor/rules/`) are thin pointers that
 | Skill | Directory | Purpose |
 |---|---|---|
 | `/new-model` | `.ai/skills/new-model/` | Generate migration + model from a DBML table definition |
-| `/new-endpoint` | `.ai/skills/new-endpoint/` | Generate controller action, request, manager, validator, serializer, and route |
+| `/new-endpoint` | `.ai/skills/new-endpoint/` | Generate controller action, request, manager, validator, serializer, route, and Bruno doc |
 | `/seed-admin` | `.ai/skills/seed-admin/` | Seed bootstrap `Identities::Admin` user from environment variables |
 
 ### Adding a New Skill

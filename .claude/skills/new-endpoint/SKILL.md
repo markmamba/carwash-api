@@ -1,6 +1,6 @@
 ---
 name: new-endpoint
-description: Generate a full endpoint (controller, request, manager, validator, serializer, route)
+description: Generate a full endpoint (controller, request, manager, validator, serializer, route, Bruno doc)
 ---
 
 Read and follow the instructions in `.ai/instructions.md` for all coding conventions.

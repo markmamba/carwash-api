@@ -745,5 +745,6 @@ end
 
 - `carwash-docs/api/conventions.md` — condensed API patterns
 - `carwash-docs/api/endpoints.md` — route reference
+- `docs/api/` — Bruno API collection (one `.bru` file per route; keep in sync via `/new-endpoint`)
 - `carwash-docs/business-rules.md` — revenue split, daily closing, currency
 - `carwash-docs/db/carwash.dbml` — schema design source

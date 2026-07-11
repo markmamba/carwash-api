@@ -1,0 +1,30 @@
+meta {
+  name: Admin Logout
+  type: http
+  seq: 2
+}
+
+delete {
+  url: {{base_url}}/admins/identities/admins/sessions
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{admin_csrf_token}}
+}
+
+docs {
+  DELETE /admins/identities/admins/sessions
+
+  Requires:
+  - admin_jwt_access cookie (from Admin Login)
+  - Authorization: Bearer {{admin_csrf_token}} (CSRF token from ADMIN_CSRF_TOKEN cookie)
+
+  Response 200:
+  {
+    "message": "Logged out successfully"
+  }
+
+  Clears admin_jwt_access and ADMIN_CSRF_TOKEN cookies.
+}
