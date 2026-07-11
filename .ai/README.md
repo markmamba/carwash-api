@@ -11,6 +11,8 @@
       SKILL.md             <-- Generate migration + model from DBML
     new-endpoint/
       SKILL.md             <-- Generate full endpoint (controller, request, manager, validator, serializer, route)
+    seed-admin/
+      SKILL.md             <-- Seed bootstrap Identities::Admin from env vars
   scripts/
     add-skill.sh           <-- Helper to generate LLM-specific pointers for a skill
 
@@ -19,11 +21,14 @@
     SKILL.md               <-- References .ai/skills/new-model/SKILL.md
   new-endpoint/
     SKILL.md               <-- References .ai/skills/new-endpoint/SKILL.md
+  seed-admin/
+    SKILL.md               <-- References .ai/skills/seed-admin/SKILL.md
 
 .cursor/rules/             <-- Cursor rule pointers
   carwash-conventions.mdc  <-- Coding conventions (always-on)
   new-model.mdc            <-- References .ai/skills/new-model/SKILL.md
   new-endpoint.mdc         <-- References .ai/skills/new-endpoint/SKILL.md
+  seed-admin.mdc           <-- References .ai/skills/seed-admin/SKILL.md
 
 CLAUDE.md                  <-- Claude Code (reads .ai/instructions.md)
 AGENTS.md                  <-- OpenAI Codex (reads .ai/instructions.md)
@@ -42,6 +47,7 @@ Tool-specific files (`.claude/skills/`, `.cursor/rules/`) are thin pointers that
 |---|---|---|
 | `/new-model` | `.ai/skills/new-model/` | Generate migration + model from a DBML table definition |
 | `/new-endpoint` | `.ai/skills/new-endpoint/` | Generate controller action, request, manager, validator, serializer, and route |
+| `/seed-admin` | `.ai/skills/seed-admin/` | Seed bootstrap `Identities::Admin` user from environment variables |
 
 ### Adding a New Skill
 
