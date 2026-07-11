@@ -13,6 +13,12 @@ module GeneratedUrlHelpersModule
   def admins_health_url(*args); end
 
   sig { params(args: T.untyped).returns(String) }
+  def admins_identities_admins_sessions_current_url(*args); end
+
+  sig { params(args: T.untyped).returns(String) }
+  def admins_identities_admins_sessions_url(*args); end
+
+  sig { params(args: T.untyped).returns(String) }
   def new_rails_conductor_inbound_email_source_url(*args); end
 
   sig { params(args: T.untyped).returns(String) }

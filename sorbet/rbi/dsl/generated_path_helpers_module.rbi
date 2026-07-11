@@ -13,6 +13,12 @@ module GeneratedPathHelpersModule
   def admins_health_path(*args); end
 
   sig { params(args: T.untyped).returns(String) }
+  def admins_identities_admins_sessions_current_path(*args); end
+
+  sig { params(args: T.untyped).returns(String) }
+  def admins_identities_admins_sessions_path(*args); end
+
+  sig { params(args: T.untyped).returns(String) }
   def new_rails_conductor_inbound_email_path(*args); end
 
   sig { params(args: T.untyped).returns(String) }
