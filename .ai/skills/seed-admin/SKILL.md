@@ -118,6 +118,14 @@ CARWASH_API_SEED_ADMIN_PASSWORD=
 
 Do not put real credentials in `.env.example`.
 
+**Ensure `.env` is loaded:** The project must have `dotenv-rails` in the `:development, :test` Gemfile group so `bin/rails db:seed` reads `.env`. Without it, seed env vars are blank and the script skips silently.
+
+**Database alignment:** If `.env` sets `DATABASE_URL`, Rails connects to that database — not necessarily the name in `config/database.yml`. Migrations and seeds must run against the same database you inspect in your DB client. Verify with:
+
+```bash
+bin/rails runner "puts ActiveRecord::Base.connection_db_config.database"
+```
+
 ### Step 5: Present the output
 
 Show the user:
