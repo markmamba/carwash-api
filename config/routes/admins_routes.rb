@@ -9,6 +9,13 @@ namespace :admins do
       patch  ':id',  controller: '/admins/finance/daily_sales', action: 'update'
       delete ':id',  controller: '/admins/finance/daily_sales', action: 'destroy'
     end
+
+    namespace :daily_closings do
+      post   '',     controller: '/admins/finance/daily_closings', action: 'create'
+      get    '',     controller: '/admins/finance/daily_closings', action: 'index'
+      get    ':id',  controller: '/admins/finance/daily_closings', action: 'show'
+      patch  ':id',  controller: '/admins/finance/daily_closings', action: 'update'
+    end
   end
 
   namespace :identities do

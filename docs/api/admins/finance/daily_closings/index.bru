@@ -1,0 +1,26 @@
+meta {
+  name: List Daily Closings
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{base_url}}/admins/finance/daily_closings
+  body: none
+  auth: none
+}
+
+params:query {
+  page: 1
+  closing_date: 2026-07-11
+  closing_date_from: 2026-07-01
+  closing_date_to: 2026-07-31
+}
+
+docs {
+  GET /admins/finance/daily_closings
+
+  Requires admin session (run Admin Login first).
+
+  Response 200: paginated list of Finance::AdminsDailyClosingBaseSerializer.
+}

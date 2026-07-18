@@ -1,0 +1,34 @@
+meta {
+  name: Update Daily Closing
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{base_url}}/admins/finance/daily_closings/:id
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{admin_csrf_token}}
+}
+
+body:json {
+  {
+    "closing_date": "2026-07-11",
+    "lunch_deduction": "200.00",
+    "notes": "Updated lunch amount"
+  }
+}
+
+docs {
+  PATCH /admins/finance/daily_closings/:id
+
+  Requires admin session (run Admin Login first).
+
+  No destroy in v1 — update lunch_deduction in place.
+
+  Response 200: Finance::AdminsDailyClosingBaseSerializer fields.
+}
