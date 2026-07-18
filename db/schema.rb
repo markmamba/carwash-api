@@ -10,9 +10,31 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_07_11_100000) do
+ActiveRecord::Schema[8.0].define(version: 2026_07_18_100000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "finance_daily_sales", comment: "Individual car wash sale from the physical logbook", force: :cascade do |t|
+    t.string "uuid", null: false
+    t.bigint "admin_created_by_id", comment: "Admin who entered this record"
+    t.date "sale_date", null: false, comment: "Civil date in Asia/Manila"
+    t.string "plate_number", null: false, comment: "Vehicle plate number"
+    t.string "car_type", null: false, comment: "e.g. Hi-Ace, Terra, MG"
+    t.decimal "total_amount", precision: 12, scale: 2, null: false, comment: "Gross payment in PHP, precision 12 scale 2"
+    t.decimal "business_share", precision: 12, scale: 2, null: false, comment: "60% of total_amount, calculated by API"
+    t.decimal "staff_share", precision: 12, scale: 2, null: false, comment: "40% of total_amount, calculated by API"
+    t.string "staff_name", null: false, comment: "Staff member who serviced the car"
+    t.text "notes", comment: "Optional notes"
+    t.string "status", default: "active", null: false, comment: "rails_enum(:active, :archived)"
+    t.timestamptz "created_at", null: false
+    t.timestamptz "updated_at", null: false
+    t.index ["admin_created_by_id"], name: "index_finance_daily_sales_on_admin_created_by_id"
+    t.index ["plate_number"], name: "index_finance_daily_sales_on_plate_number"
+    t.index ["sale_date"], name: "index_finance_daily_sales_on_sale_date"
+    t.index ["staff_name"], name: "index_finance_daily_sales_on_staff_name"
+    t.index ["status"], name: "index_finance_daily_sales_on_status"
+    t.index ["uuid"], name: "index_finance_daily_sales_on_uuid", unique: true
+  end
 
   create_table "identities_admins", comment: "Admin users who manage the carwash remotely", force: :cascade do |t|
     t.string "uuid", null: false, comment: "External reference identifier"
@@ -24,4 +46,6 @@ ActiveRecord::Schema[8.0].define(version: 2026_07_11_100000) do
     t.index ["email"], name: "index_identities_admins_on_email", unique: true
     t.index ["uuid"], name: "index_identities_admins_on_uuid", unique: true
   end
+
+  add_foreign_key "finance_daily_sales", "identities_admins", column: "admin_created_by_id"
 end
