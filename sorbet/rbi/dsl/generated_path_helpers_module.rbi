@@ -16,6 +16,9 @@ module GeneratedPathHelpersModule
   def admins_finance_daily_sales_path(*args); end
 
   sig { params(args: T.untyped).returns(String) }
+  def admins_finance_expenses_path(*args); end
+
+  sig { params(args: T.untyped).returns(String) }
   def admins_health_path(*args); end
 
   sig { params(args: T.untyped).returns(String) }

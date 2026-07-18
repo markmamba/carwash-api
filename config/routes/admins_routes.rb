@@ -16,6 +16,14 @@ namespace :admins do
       get    ':id',  controller: '/admins/finance/daily_closings', action: 'show'
       patch  ':id',  controller: '/admins/finance/daily_closings', action: 'update'
     end
+
+    namespace :expenses do
+      post   '',     controller: '/admins/finance/expenses', action: 'create'
+      get    '',     controller: '/admins/finance/expenses', action: 'index'
+      get    ':id',  controller: '/admins/finance/expenses', action: 'show'
+      patch  ':id',  controller: '/admins/finance/expenses', action: 'update'
+      delete ':id',  controller: '/admins/finance/expenses', action: 'destroy'
+    end
   end
 
   namespace :identities do

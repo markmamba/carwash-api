@@ -1,0 +1,28 @@
+meta {
+  name: List Expenses
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{base_url}}/admins/finance/expenses
+  body: none
+  auth: none
+}
+
+params:query {
+  page: 1
+  page_size: 10
+  expense_date: 2026-07-11
+  category: Supplies
+}
+
+docs {
+  GET /admins/finance/expenses
+
+  Requires admin session (run Admin Login first).
+
+  Active records only. Optional filters: expense_date (YYYY-MM-DD), category.
+
+  Response 200: paginated list of Finance::AdminsExpenseBaseSerializer.
+}

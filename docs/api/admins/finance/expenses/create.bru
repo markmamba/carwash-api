@@ -1,0 +1,33 @@
+meta {
+  name: Create Expense
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{base_url}}/admins/finance/expenses
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{admin_csrf_token}}
+}
+
+body:json {
+  {
+    "expense_date": "2026-07-11",
+    "category": "Supplies",
+    "amount": "250.00",
+    "description": "Soap and towels"
+  }
+}
+
+docs {
+  POST /admins/finance/expenses
+
+  Requires admin session (run Admin Login first).
+
+  Response 201: Finance::AdminsExpenseBaseSerializer fields.
+}

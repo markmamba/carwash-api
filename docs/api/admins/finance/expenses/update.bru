@@ -1,0 +1,33 @@
+meta {
+  name: Update Expense
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{base_url}}/admins/finance/expenses/:id
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{admin_csrf_token}}
+}
+
+body:json {
+  {
+    "expense_date": "2026-07-11",
+    "category": "Utilities",
+    "amount": "300.00",
+    "description": "Updated water bill"
+  }
+}
+
+docs {
+  PATCH /admins/finance/expenses/:id
+
+  Requires admin session (run Admin Login first).
+
+  Response 200: Finance::AdminsExpenseBaseSerializer fields.
+}

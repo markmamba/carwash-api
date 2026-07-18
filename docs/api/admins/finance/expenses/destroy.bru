@@ -1,0 +1,25 @@
+meta {
+  name: Delete Expense
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{base_url}}/admins/finance/expenses/:id
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{admin_csrf_token}}
+}
+
+docs {
+  DELETE /admins/finance/expenses/:id
+
+  Requires admin session (run Admin Login first).
+
+  Soft-deletes the record (status archived).
+
+  Response 200: { "message": "Expense deleted successfully" }
+}

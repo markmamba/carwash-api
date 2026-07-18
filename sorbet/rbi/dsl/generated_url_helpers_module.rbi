@@ -16,6 +16,9 @@ module GeneratedUrlHelpersModule
   def admins_finance_daily_sales_url(*args); end
 
   sig { params(args: T.untyped).returns(String) }
+  def admins_finance_expenses_url(*args); end
+
+  sig { params(args: T.untyped).returns(String) }
   def admins_health_url(*args); end
 
   sig { params(args: T.untyped).returns(String) }

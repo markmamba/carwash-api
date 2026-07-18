@@ -1,0 +1,19 @@
+meta {
+  name: Show Expense
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{base_url}}/admins/finance/expenses/:id
+  body: none
+  auth: none
+}
+
+docs {
+  GET /admins/finance/expenses/:id
+
+  Requires admin session (run Admin Login first).
+
+  Response 200: Finance::AdminsExpenseDetailSerializer fields (includes admin_created_by).
+}
