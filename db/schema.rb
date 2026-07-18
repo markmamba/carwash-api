@@ -10,9 +10,22 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_07_18_100000) do
+ActiveRecord::Schema[8.0].define(version: 2026_07_18_110000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "finance_daily_closings", comment: "End-of-day closing record — lunch deduction applied once per day", force: :cascade do |t|
+    t.string "uuid", null: false
+    t.bigint "admin_created_by_id", comment: "Admin who entered this record"
+    t.date "closing_date", null: false, comment: "One closing per calendar day"
+    t.decimal "lunch_deduction", precision: 12, scale: 2, default: "0.0", null: false, comment: "Staff lunch cost for the day in PHP"
+    t.text "notes", comment: "Optional notes"
+    t.timestamptz "created_at", null: false
+    t.timestamptz "updated_at", null: false
+    t.index ["admin_created_by_id"], name: "index_finance_daily_closings_on_admin_created_by_id"
+    t.index ["closing_date"], name: "index_finance_daily_closings_on_closing_date", unique: true
+    t.index ["uuid"], name: "index_finance_daily_closings_on_uuid", unique: true
+  end
 
   create_table "finance_daily_sales", comment: "Individual car wash sale from the physical logbook", force: :cascade do |t|
     t.string "uuid", null: false
@@ -47,5 +60,6 @@ ActiveRecord::Schema[8.0].define(version: 2026_07_18_100000) do
     t.index ["uuid"], name: "index_identities_admins_on_uuid", unique: true
   end
 
+  add_foreign_key "finance_daily_closings", "identities_admins", column: "admin_created_by_id"
   add_foreign_key "finance_daily_sales", "identities_admins", column: "admin_created_by_id"
 end
