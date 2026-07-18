@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_07_18_110000) do
+ActiveRecord::Schema[8.0].define(version: 2026_07_18_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -49,6 +49,23 @@ ActiveRecord::Schema[8.0].define(version: 2026_07_18_110000) do
     t.index ["uuid"], name: "index_finance_daily_sales_on_uuid", unique: true
   end
 
+  create_table "finance_expenses", comment: "Business expenses covered by the carwash", force: :cascade do |t|
+    t.string "uuid", null: false
+    t.bigint "admin_created_by_id", comment: "Admin who entered this record"
+    t.date "expense_date", null: false, comment: "Civil date in Asia/Manila"
+    t.string "category", null: false, comment: "e.g. Supplies, Utilities, Lunch, Owner personal"
+    t.decimal "amount", precision: 12, scale: 2, null: false, comment: "Amount in PHP"
+    t.text "description", comment: "Optional detail"
+    t.string "status", default: "active", null: false, comment: "rails_enum(:active, :archived)"
+    t.timestamptz "created_at", null: false
+    t.timestamptz "updated_at", null: false
+    t.index ["admin_created_by_id"], name: "index_finance_expenses_on_admin_created_by_id"
+    t.index ["category"], name: "index_finance_expenses_on_category"
+    t.index ["expense_date"], name: "index_finance_expenses_on_expense_date"
+    t.index ["status"], name: "index_finance_expenses_on_status"
+    t.index ["uuid"], name: "index_finance_expenses_on_uuid", unique: true
+  end
+
   create_table "identities_admins", comment: "Admin users who manage the carwash remotely", force: :cascade do |t|
     t.string "uuid", null: false, comment: "External reference identifier"
     t.string "email", null: false, comment: "Login email"
@@ -62,4 +79,5 @@ ActiveRecord::Schema[8.0].define(version: 2026_07_18_110000) do
 
   add_foreign_key "finance_daily_closings", "identities_admins", column: "admin_created_by_id"
   add_foreign_key "finance_daily_sales", "identities_admins", column: "admin_created_by_id"
+  add_foreign_key "finance_expenses", "identities_admins", column: "admin_created_by_id"
 end
