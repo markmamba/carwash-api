@@ -1,0 +1,19 @@
+meta {
+  name: Show Daily Sale
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{base_url}}/admins/finance/daily_sales/:id
+  body: none
+  auth: none
+}
+
+docs {
+  GET /admins/finance/daily_sales/:id
+
+  Requires admin session (run Admin Login first).
+
+  Response 200: Finance::AdminsDailySaleDetailSerializer fields (includes admin_created_by).
+}

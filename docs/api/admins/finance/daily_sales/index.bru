@@ -1,0 +1,27 @@
+meta {
+  name: List Daily Sales
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{base_url}}/admins/finance/daily_sales
+  body: none
+  auth: none
+}
+
+params:query {
+  page: 1
+  page_size: 10
+  sale_date: 2026-07-11
+}
+
+docs {
+  GET /admins/finance/daily_sales
+
+  Requires admin session (run Admin Login first).
+
+  Active records only. Optional filter: sale_date (YYYY-MM-DD).
+
+  Response 200: paginated list of Finance::AdminsDailySaleBaseSerializer.
+}

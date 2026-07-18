@@ -1,6 +1,16 @@
 namespace :admins do
   get 'health', controller: '/admins/health', action: 'show'
 
+  namespace :finance do
+    namespace :daily_sales do
+      post   '',     controller: '/admins/finance/daily_sales', action: 'create'
+      get    '',     controller: '/admins/finance/daily_sales', action: 'index'
+      get    ':id',  controller: '/admins/finance/daily_sales', action: 'show'
+      patch  ':id',  controller: '/admins/finance/daily_sales', action: 'update'
+      delete ':id',  controller: '/admins/finance/daily_sales', action: 'destroy'
+    end
+  end
+
   namespace :identities do
     namespace :admins do
       namespace :sessions do
