@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_07_18_140000) do
+ActiveRecord::Schema[8.0].define(version: 2026_07_18_150000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -83,6 +83,25 @@ ActiveRecord::Schema[8.0].define(version: 2026_07_18_140000) do
     t.index ["uuid"], name: "index_finance_expenses_on_uuid", unique: true
   end
 
+  create_table "finance_loans", comment: "Money lent from the business; tracked until repaid", force: :cascade do |t|
+    t.string "uuid", null: false
+    t.bigint "admin_created_by_id", comment: "Admin who entered this record"
+    t.string "borrower_name", null: false
+    t.decimal "amount", precision: 12, scale: 2, null: false, comment: "Loan amount in PHP"
+    t.date "lent_on", null: false, comment: "Date loan was given"
+    t.date "repaid_on", comment: "Date fully repaid; null while active"
+    t.text "notes"
+    t.string "status", default: "active", null: false, comment: "rails_enum(:active, :repaid, :archived)"
+    t.timestamptz "created_at", null: false
+    t.timestamptz "updated_at", null: false
+    t.index ["admin_created_by_id"], name: "index_finance_loans_on_admin_created_by_id"
+    t.index ["borrower_name"], name: "index_finance_loans_on_borrower_name"
+    t.index ["created_at"], name: "index_finance_loans_on_created_at"
+    t.index ["lent_on"], name: "index_finance_loans_on_lent_on"
+    t.index ["status"], name: "index_finance_loans_on_status"
+    t.index ["uuid"], name: "index_finance_loans_on_uuid", unique: true
+  end
+
   create_table "finance_other_incomes", comment: "Non-car-wash revenue e.g. space rental", force: :cascade do |t|
     t.string "uuid", null: false
     t.bigint "admin_created_by_id", comment: "Admin who entered this record"
@@ -115,5 +134,6 @@ ActiveRecord::Schema[8.0].define(version: 2026_07_18_140000) do
   add_foreign_key "finance_daily_closings", "identities_admins", column: "admin_created_by_id"
   add_foreign_key "finance_daily_sales", "identities_admins", column: "admin_created_by_id"
   add_foreign_key "finance_expenses", "identities_admins", column: "admin_created_by_id"
+  add_foreign_key "finance_loans", "identities_admins", column: "admin_created_by_id"
   add_foreign_key "finance_other_incomes", "identities_admins", column: "admin_created_by_id"
 end
