@@ -1,0 +1,28 @@
+meta {
+  name: List Loans
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{base_url}}/admins/finance/loans
+  body: none
+  auth: none
+}
+
+params:query {
+  page: 1
+  page_size: 10
+  lent_on: 2026-07-11
+  status: active
+}
+
+docs {
+  GET /admins/finance/loans
+
+  Requires admin session (run Admin Login first).
+
+  Non-archived records only (active and repaid). Optional filters: lent_on (YYYY-MM-DD), status (active or repaid).
+
+  Response 200: paginated list of Finance::AdminsLoanBaseSerializer.
+}

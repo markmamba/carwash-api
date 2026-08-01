@@ -17,6 +17,18 @@ module Admins
         )
       end
 
+      def index
+        request = ::Finance::Loans::AdminsIndexRequest.new(params: params)
+        loans   = ::Finance::Loans::AdminsIndexManager.execute(request: request)
+
+        paginate_and_render(
+          request:     request,
+          collection:  loans,
+          serializer:  ::Finance::AdminsLoanBaseSerializer,
+          object_name: 'loans'
+        )
+      end
+
       def update
         request = ::Finance::Loans::AdminsUpdateRequest.new(params: params)
         loan    = ::Finance::Loans::AdminsUpdateManager.execute(request: request)
