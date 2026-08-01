@@ -16,6 +16,18 @@ module Admins
           status: :created,
         )
       end
+
+      def index
+        request       = ::Finance::OtherIncomes::AdminsIndexRequest.new(params: params)
+        other_incomes = ::Finance::OtherIncomes::AdminsIndexManager.execute(request: request)
+
+        paginate_and_render(
+          request:     request,
+          collection:  other_incomes,
+          serializer:  ::Finance::AdminsOtherIncomeBaseSerializer,
+          object_name: 'other_incomes'
+        )
+      end
       def update
         request      = ::Finance::OtherIncomes::AdminsUpdateRequest.new(params: params)
         other_income = ::Finance::OtherIncomes::AdminsUpdateManager.execute(request: request)

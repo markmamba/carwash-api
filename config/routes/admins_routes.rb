@@ -35,6 +35,7 @@ namespace :admins do
 
     namespace :other_incomes do
       post   '',     controller: '/admins/finance/other_incomes', action: 'create'
+      get    '',     controller: '/admins/finance/other_incomes', action: 'index'
       patch  ':id',  controller: '/admins/finance/other_incomes', action: 'update'
     end
   end
