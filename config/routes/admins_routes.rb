@@ -27,6 +27,7 @@ namespace :admins do
 
     namespace :bank_deposits do
       post   '',     controller: '/admins/finance/bank_deposits', action: 'create'
+      patch  ':id',  controller: '/admins/finance/bank_deposits', action: 'update'
     end
   end
 

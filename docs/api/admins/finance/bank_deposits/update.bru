@@ -1,0 +1,33 @@
+meta {
+  name: Update Bank Deposit
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{base_url}}/admins/finance/bank_deposits/:id
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{admin_csrf_token}}
+}
+
+body:json {
+  {
+    "deposit_date": "2026-07-11",
+    "amount": "5500.00",
+    "reference": "DEP-20260711-001",
+    "notes": "Updated deposit amount"
+  }
+}
+
+docs {
+  PATCH /admins/finance/bank_deposits/:id
+
+  Requires admin session (run Admin Login first).
+
+  Response 200: Finance::AdminsBankDepositBaseSerializer fields.
+}
