@@ -31,7 +31,7 @@ Carwash v1 has a single actor context:
 | ------ | -------------------- | ----------------------------- | ------------------- |
 | Admins | `admins/`            | Required + Admin identity     | `Identities::Admin` |
 
-This maps to Jod's **Team portal** pattern: private admin-only, separate JWT cookie namespace.
+This follows a **Team portal** pattern: private admin-only, separate JWT cookie namespace.
 
 ## Architecture Overview
 

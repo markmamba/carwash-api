@@ -14,7 +14,7 @@ Read and follow all instructions in `.ai/instructions.md`. That file is the sing
 - Rails 8 API-only, PostgreSQL, Redis, Sorbet, Panko Serializer
 - Domain code lives in `app/domains/`, NOT `app/models/`
 - Pattern: Controller -> Request -> Manager -> Validator -> Model -> Serializer
-- Single actor: `admins/` (maps to Jod Team portal pattern)
+- Single actor: `admins/` (Team portal pattern)
 - All Managers use `def self.execute(request:, ...)` with Sorbet sigs
 - All Validators use `include ActiveModel::Validations` (never model-level)
 - Routes are explicit (never `resources`), in `config/routes/admins_routes.rb`
