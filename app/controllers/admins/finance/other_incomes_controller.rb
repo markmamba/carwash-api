@@ -28,6 +28,17 @@ module Admins
           object_name: 'other_incomes'
         )
       end
+
+      def show
+        request      = ::Finance::OtherIncomes::AdminsShowRequest.new(params: params)
+        other_income = ::Finance::OtherIncomes::AdminsShowManager.execute(request: request)
+
+        render(
+          json:   ::Finance::AdminsOtherIncomeDetailSerializer.new.serialize_to_json(other_income),
+          status: :ok,
+        )
+      end
+
       def update
         request      = ::Finance::OtherIncomes::AdminsUpdateRequest.new(params: params)
         other_income = ::Finance::OtherIncomes::AdminsUpdateManager.execute(request: request)
