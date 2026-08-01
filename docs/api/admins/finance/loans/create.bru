@@ -1,0 +1,33 @@
+meta {
+  name: Create Loan
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{base_url}}/admins/finance/loans
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{admin_csrf_token}}
+}
+
+body:json {
+  {
+    "borrower_name": "Juan Dela Cruz",
+    "amount": "5000.00",
+    "lent_on": "2026-07-11",
+    "notes": "Emergency personal loan"
+  }
+}
+
+docs {
+  POST /admins/finance/loans
+
+  Requires admin session (run Admin Login first).
+
+  Response 201: Finance::AdminsLoanBaseSerializer fields.
+}

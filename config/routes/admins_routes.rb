@@ -40,6 +40,10 @@ namespace :admins do
       patch  ':id',  controller: '/admins/finance/other_incomes', action: 'update'
       delete ':id',  controller: '/admins/finance/other_incomes', action: 'destroy'
     end
+
+    namespace :loans do
+      post   '',     controller: '/admins/finance/loans', action: 'create'
+    end
   end
 
   namespace :identities do
