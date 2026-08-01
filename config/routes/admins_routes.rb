@@ -38,6 +38,7 @@ namespace :admins do
       get    '',     controller: '/admins/finance/other_incomes', action: 'index'
       get    ':id',  controller: '/admins/finance/other_incomes', action: 'show'
       patch  ':id',  controller: '/admins/finance/other_incomes', action: 'update'
+      delete ':id',  controller: '/admins/finance/other_incomes', action: 'destroy'
     end
   end
 

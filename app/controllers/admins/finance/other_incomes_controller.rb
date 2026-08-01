@@ -48,6 +48,18 @@ module Admins
           status: :ok,
         )
       end
+
+      def destroy
+        request = ::Finance::OtherIncomes::AdminsDestroyRequest.new(params: params)
+
+        ::Finance::OtherIncomes::AdminsDestroyManager.execute(request: request)
+
+        render(
+          json:   { message: 'Other income deleted successfully' },
+          status: :ok
+        )
+      end
+
     end
   end
 end
