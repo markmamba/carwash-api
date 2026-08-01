@@ -24,6 +24,10 @@ namespace :admins do
       patch  ':id',  controller: '/admins/finance/expenses', action: 'update'
       delete ':id',  controller: '/admins/finance/expenses', action: 'destroy'
     end
+
+    namespace :bank_deposits do
+      post   '',     controller: '/admins/finance/bank_deposits', action: 'create'
+    end
   end
 
   namespace :identities do

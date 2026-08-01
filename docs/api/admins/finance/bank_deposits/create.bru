@@ -1,0 +1,33 @@
+meta {
+  name: Create Bank Deposit
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{base_url}}/admins/finance/bank_deposits
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{admin_csrf_token}}
+}
+
+body:json {
+  {
+    "deposit_date": "2026-07-11",
+    "amount": "5000.00",
+    "reference": "DEP-20260711-001",
+    "notes": "Weekly cash deposit"
+  }
+}
+
+docs {
+  POST /admins/finance/bank_deposits
+
+  Requires admin session (run Admin Login first).
+
+  Response 201: Finance::AdminsBankDepositBaseSerializer fields.
+}
