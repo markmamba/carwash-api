@@ -27,10 +27,10 @@ module Finance
 
         daily_closing = Finance::DailyClosing.new(
           uuid:                SecureRandom.uuid,
-          closing_date:          request.closing_date,
-          lunch_deduction:       request.lunch_deduction.presence || 0,
-          notes:                 request.notes,
-          admin_created_by_id:   identities_admin.id
+          closing_date:        request.closing_date,
+          lunch_deduction:     request.lunch_deduction.presence || 0,
+          notes:               request.notes,
+          admin_created_by_id: identities_admin.id
         )
 
         ActiveRecord::Base.transaction do

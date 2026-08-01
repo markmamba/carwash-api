@@ -29,8 +29,8 @@ module Identities
           end
 
           session = JWTSessions::Session.new(
-            payload:                 jwt_payload,
-            namespace:               ADMIN_JWT_NAMESPACE,
+            payload:                   jwt_payload,
+            namespace:                 ADMIN_JWT_NAMESPACE,
             refresh_by_access_allowed: true
           )
           session.flush_by_access_payload

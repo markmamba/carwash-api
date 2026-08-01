@@ -5,7 +5,7 @@ module Admins
     class BankDepositsController < ::Admins::AuthenticatedController
 
       def create
-        request = ::Finance::BankDeposits::AdminsCreateRequest.new(params: params)
+        request      = ::Finance::BankDeposits::AdminsCreateRequest.new(params: params)
         bank_deposit = ::Finance::BankDeposits::AdminsCreateManager.execute(
           request:          request,
           identities_admin: CurrentRequest.identities_admin

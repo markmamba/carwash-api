@@ -29,11 +29,11 @@ module Identities
           end
 
           session = JWTSessions::Session.new(
-            payload:                 jwt_payload,
-            namespace:               ADMIN_JWT_NAMESPACE,
+            payload:                   jwt_payload,
+            namespace:                 ADMIN_JWT_NAMESPACE,
             refresh_by_access_allowed: true
           )
-          tokens = session.refresh_by_access_payload
+          tokens  = session.refresh_by_access_payload
 
           return {
             identities_admin: identities_admin,

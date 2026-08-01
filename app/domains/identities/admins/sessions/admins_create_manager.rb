@@ -26,7 +26,7 @@ module Identities
           end
 
           identities_admin = ::Identities::Admin.find_by(email: request.email)
-          is_valid_login = identities_admin.present? &&
+          is_valid_login   = identities_admin.present? &&
                            identities_admin.status_active? &&
                            identities_admin.authenticate(request.password)
 
@@ -41,11 +41,11 @@ module Identities
           end
 
           session = JWTSessions::Session.new(
-            payload:                 { admin_id: identities_admin.id },
-            namespace:               ADMIN_JWT_NAMESPACE,
+            payload:                   { admin_id: identities_admin.id },
+            namespace:                 ADMIN_JWT_NAMESPACE,
             refresh_by_access_allowed: true
           )
-          tokens = session.login
+          tokens  = session.login
 
           return {
             identities_admin: identities_admin,

@@ -12,7 +12,7 @@ module Finance
       sig { params(params: ActionController::Parameters).void }
       def initialize(params:)
         permitted_params = params.permit(:id)
-        @id = permitted_params[:id]&.to_i
+        @id              = permitted_params[:id]&.to_i
       end
 
     end
