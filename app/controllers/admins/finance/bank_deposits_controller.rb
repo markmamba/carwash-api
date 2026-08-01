@@ -28,6 +28,17 @@ module Admins
           object_name: 'bank_deposits'
         )
       end
+
+      def show
+        request      = ::Finance::BankDeposits::AdminsShowRequest.new(params: params)
+        bank_deposit = ::Finance::BankDeposits::AdminsShowManager.execute(request: request)
+
+        render(
+          json:   ::Finance::AdminsBankDepositDetailSerializer.new.serialize_to_json(bank_deposit),
+          status: :ok,
+        )
+      end
+
       def update
         request      = ::Finance::BankDeposits::AdminsUpdateRequest.new(params: params)
         bank_deposit = ::Finance::BankDeposits::AdminsUpdateManager.execute(request: request)
