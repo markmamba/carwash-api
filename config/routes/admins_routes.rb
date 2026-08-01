@@ -46,6 +46,7 @@ namespace :admins do
       get    '',     controller: '/admins/finance/loans', action: 'index'
       get    ':id',  controller: '/admins/finance/loans', action: 'show'
       patch  ':id',  controller: '/admins/finance/loans', action: 'update'
+      delete ':id',  controller: '/admins/finance/loans', action: 'destroy'
     end
   end
 

@@ -49,6 +49,17 @@ module Admins
         )
       end
 
+      def destroy
+        request = ::Finance::Loans::AdminsDestroyRequest.new(params: params)
+
+        ::Finance::Loans::AdminsDestroyManager.execute(request: request)
+
+        render(
+          json:   { message: 'Loan deleted successfully' },
+          status: :ok
+        )
+      end
+
     end
   end
 end
