@@ -42,11 +42,12 @@ namespace :admins do
     end
 
     namespace :loans do
-      post   '',     controller: '/admins/finance/loans', action: 'create'
-      get    '',     controller: '/admins/finance/loans', action: 'index'
-      get    ':id',  controller: '/admins/finance/loans', action: 'show'
-      patch  ':id',  controller: '/admins/finance/loans', action: 'update'
-      delete ':id',  controller: '/admins/finance/loans', action: 'destroy'
+      post   '',          controller: '/admins/finance/loans', action: 'create'
+      get    '',          controller: '/admins/finance/loans', action: 'index'
+      get    ':id',       controller: '/admins/finance/loans', action: 'show'
+      patch  ':id/repay', controller: '/admins/finance/loans', action: 'repay'
+      patch  ':id',       controller: '/admins/finance/loans', action: 'update'
+      delete ':id',       controller: '/admins/finance/loans', action: 'destroy'
     end
   end
 

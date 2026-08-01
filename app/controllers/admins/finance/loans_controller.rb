@@ -60,6 +60,16 @@ module Admins
         )
       end
 
+      def repay
+        request = ::Finance::Loans::AdminsRepayRequest.new(params: params)
+        loan    = ::Finance::Loans::AdminsRepayManager.execute(request: request)
+
+        render(
+          json:   ::Finance::AdminsLoanBaseSerializer.new.serialize_to_json(loan),
+          status: :ok,
+        )
+      end
+
     end
   end
 end
