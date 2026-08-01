@@ -1,0 +1,27 @@
+meta {
+  name: List Bank Deposits
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{base_url}}/admins/finance/bank_deposits
+  body: none
+  auth: none
+}
+
+params:query {
+  page: 1
+  page_size: 10
+  deposit_date: 2026-07-11
+}
+
+docs {
+  GET /admins/finance/bank_deposits
+
+  Requires admin session (run Admin Login first).
+
+  Active records only. Optional filter: deposit_date (YYYY-MM-DD).
+
+  Response 200: paginated list of Finance::AdminsBankDepositBaseSerializer.
+}

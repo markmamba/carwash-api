@@ -17,6 +17,17 @@ module Admins
         )
       end
 
+      def index
+        request       = ::Finance::BankDeposits::AdminsIndexRequest.new(params: params)
+        bank_deposits = ::Finance::BankDeposits::AdminsIndexManager.execute(request: request)
+
+        paginate_and_render(
+          request:     request,
+          collection:  bank_deposits,
+          serializer:  ::Finance::AdminsBankDepositBaseSerializer,
+          object_name: 'bank_deposits'
+        )
+      end
       def update
         request      = ::Finance::BankDeposits::AdminsUpdateRequest.new(params: params)
         bank_deposit = ::Finance::BankDeposits::AdminsUpdateManager.execute(request: request)
