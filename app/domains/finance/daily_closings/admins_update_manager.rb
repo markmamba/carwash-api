@@ -8,16 +8,24 @@ module Finance
 
       sig do
         params(
-          request: AdminsUpdateRequest
+          request: Finance::DailyClosings::AdminsUpdateRequest
         ).returns(
           Finance::DailyClosing
         )
       end
       def self.execute(request:)
-        daily_closing = Finance::DailyClosing.find(request.id)
+        id = request.id
 
-        validator = AdminsUpdateValidator.new(
-          request: request,
+        if id.nil?
+          raise Errors::ValidationError.new(
+            message: 'DailyClosingID is required'
+          )
+        end
+
+        daily_closing = Finance::DailyClosing.find(id)
+
+        validator = Finance::DailyClosings::AdminsUpdateValidator.new(
+          request:          request,
           daily_closing_id: daily_closing.id
         )
 

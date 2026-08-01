@@ -8,15 +8,23 @@ module Finance
 
       sig do
         params(
-          request: AdminsShowRequest
+          request: Finance::Expenses::AdminsShowRequest
         ).returns(
           Finance::Expense
         )
       end
       def self.execute(request:)
+        id      = request.id
+
+        if id.nil?
+          raise Errors::ValidationError.new(
+            message: 'ExpenseID is required'
+          )
+        end
+
         expense = Finance::Expense
           .includes(:admin_created_by)
-          .find(request.id)
+          .find(id)
 
         return expense
       end
