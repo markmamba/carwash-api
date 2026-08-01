@@ -10,6 +10,9 @@ module GeneratedUrlHelpersModule
   include ::ActionDispatch::Routing::PolymorphicRoutes
 
   sig { params(args: T.untyped).returns(String) }
+  def admins_finance_bank_deposits_url(*args); end
+
+  sig { params(args: T.untyped).returns(String) }
   def admins_finance_daily_closings_url(*args); end
 
   sig { params(args: T.untyped).returns(String) }

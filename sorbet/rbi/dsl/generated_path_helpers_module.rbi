@@ -10,6 +10,9 @@ module GeneratedPathHelpersModule
   include ::ActionDispatch::Routing::PolymorphicRoutes
 
   sig { params(args: T.untyped).returns(String) }
+  def admins_finance_bank_deposits_path(*args); end
+
+  sig { params(args: T.untyped).returns(String) }
   def admins_finance_daily_closings_path(*args); end
 
   sig { params(args: T.untyped).returns(String) }
