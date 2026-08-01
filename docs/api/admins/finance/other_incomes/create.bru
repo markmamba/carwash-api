@@ -1,0 +1,33 @@
+meta {
+  name: Create Other Income
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{base_url}}/admins/finance/other_incomes
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{admin_csrf_token}}
+}
+
+body:json {
+  {
+    "income_date": "2026-07-11",
+    "source": "Space Rental - Tenant A",
+    "amount": "15000.00",
+    "description": "Monthly space rental payment"
+  }
+}
+
+docs {
+  POST /admins/finance/other_incomes
+
+  Requires admin session (run Admin Login first).
+
+  Response 201: Finance::AdminsOtherIncomeBaseSerializer fields.
+}
