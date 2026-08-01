@@ -1,0 +1,33 @@
+meta {
+  name: Update Other Income
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{base_url}}/admins/finance/other_incomes/:id
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{admin_csrf_token}}
+}
+
+body:json {
+  {
+    "income_date": "2026-07-11",
+    "source": "Space Rental - Tenant A",
+    "amount": "16000.00",
+    "description": "Updated monthly rental amount"
+  }
+}
+
+docs {
+  PATCH /admins/finance/other_incomes/:id
+
+  Requires admin session (run Admin Login first).
+
+  Response 200: Finance::AdminsOtherIncomeBaseSerializer fields.
+}

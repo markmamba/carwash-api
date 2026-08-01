@@ -16,6 +16,15 @@ module Admins
           status: :created,
         )
       end
+      def update
+        request      = ::Finance::OtherIncomes::AdminsUpdateRequest.new(params: params)
+        other_income = ::Finance::OtherIncomes::AdminsUpdateManager.execute(request: request)
+
+        render(
+          json:   ::Finance::AdminsOtherIncomeBaseSerializer.new.serialize_to_json(other_income),
+          status: :ok,
+        )
+      end
     end
   end
 end
