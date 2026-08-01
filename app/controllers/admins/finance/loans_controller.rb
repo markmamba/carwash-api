@@ -29,6 +29,16 @@ module Admins
         )
       end
 
+      def show
+        request = ::Finance::Loans::AdminsShowRequest.new(params: params)
+        loan    = ::Finance::Loans::AdminsShowManager.execute(request: request)
+
+        render(
+          json:   ::Finance::AdminsLoanDetailSerializer.new.serialize_to_json(loan),
+          status: :ok,
+        )
+      end
+
       def update
         request = ::Finance::Loans::AdminsUpdateRequest.new(params: params)
         loan    = ::Finance::Loans::AdminsUpdateManager.execute(request: request)

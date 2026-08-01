@@ -44,6 +44,7 @@ namespace :admins do
     namespace :loans do
       post   '',     controller: '/admins/finance/loans', action: 'create'
       get    '',     controller: '/admins/finance/loans', action: 'index'
+      get    ':id',  controller: '/admins/finance/loans', action: 'show'
       patch  ':id',  controller: '/admins/finance/loans', action: 'update'
     end
   end
