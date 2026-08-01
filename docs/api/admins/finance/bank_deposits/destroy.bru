@@ -1,0 +1,25 @@
+meta {
+  name: Delete Bank Deposit
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{base_url}}/admins/finance/bank_deposits/:id
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{admin_csrf_token}}
+}
+
+docs {
+  DELETE /admins/finance/bank_deposits/:id
+
+  Requires admin session (run Admin Login first).
+
+  Soft-deletes the record (status archived).
+
+  Response 200: { "message": "Bank deposit deleted successfully" }
+}

@@ -30,6 +30,7 @@ namespace :admins do
       get    '',     controller: '/admins/finance/bank_deposits', action: 'index'
       get    ':id',  controller: '/admins/finance/bank_deposits', action: 'show'
       patch  ':id',  controller: '/admins/finance/bank_deposits', action: 'update'
+      delete ':id',  controller: '/admins/finance/bank_deposits', action: 'destroy'
     end
   end
 

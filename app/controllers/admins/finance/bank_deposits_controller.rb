@@ -48,6 +48,18 @@ module Admins
           status: :ok,
         )
       end
+
+      def destroy
+        request = ::Finance::BankDeposits::AdminsDestroyRequest.new(params: params)
+
+        ::Finance::BankDeposits::AdminsDestroyManager.execute(request: request)
+
+        render(
+          json:   { message: 'Bank deposit deleted successfully' },
+          status: :ok
+        )
+      end
+
     end
   end
 end
