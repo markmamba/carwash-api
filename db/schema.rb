@@ -10,9 +10,26 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_07_18_120000) do
+ActiveRecord::Schema[8.0].define(version: 2026_07_18_130000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "finance_bank_deposits", comment: "Money deposited to the business bank account", force: :cascade do |t|
+    t.string "uuid", null: false
+    t.bigint "admin_created_by_id", comment: "Admin who entered this record"
+    t.date "deposit_date", null: false, comment: "Civil date in Asia/Manila"
+    t.decimal "amount", precision: 12, scale: 2, null: false, comment: "Amount in PHP"
+    t.string "reference", comment: "Bank reference or slip number"
+    t.text "notes"
+    t.string "status", default: "active", null: false, comment: "rails_enum(:active, :archived)"
+    t.timestamptz "created_at", null: false
+    t.timestamptz "updated_at", null: false
+    t.index ["admin_created_by_id"], name: "index_finance_bank_deposits_on_admin_created_by_id"
+    t.index ["created_at"], name: "index_finance_bank_deposits_on_created_at"
+    t.index ["deposit_date"], name: "index_finance_bank_deposits_on_deposit_date"
+    t.index ["status"], name: "index_finance_bank_deposits_on_status"
+    t.index ["uuid"], name: "index_finance_bank_deposits_on_uuid", unique: true
+  end
 
   create_table "finance_daily_closings", comment: "End-of-day closing record — lunch deduction applied once per day", force: :cascade do |t|
     t.string "uuid", null: false
@@ -77,6 +94,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_07_18_120000) do
     t.index ["uuid"], name: "index_identities_admins_on_uuid", unique: true
   end
 
+  add_foreign_key "finance_bank_deposits", "identities_admins", column: "admin_created_by_id"
   add_foreign_key "finance_daily_closings", "identities_admins", column: "admin_created_by_id"
   add_foreign_key "finance_daily_sales", "identities_admins", column: "admin_created_by_id"
   add_foreign_key "finance_expenses", "identities_admins", column: "admin_created_by_id"
