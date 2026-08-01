@@ -43,6 +43,7 @@ namespace :admins do
 
     namespace :loans do
       post   '',     controller: '/admins/finance/loans', action: 'create'
+      patch  ':id',  controller: '/admins/finance/loans', action: 'update'
     end
   end
 
